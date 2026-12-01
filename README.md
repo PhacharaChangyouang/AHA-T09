@@ -17,7 +17,7 @@ Repository นี้เป็นฉบับสำหรับการศึก
 | SRS | [SRS-T09.pdf](docs/srs/SRS-T09.pdf) |
 | SDD | [SDD-T09.pdf](docs/design/SDD-T09.pdf) |
 
-[รายละเอียดการส่งงาน V&V](docs/vv/README.md)
+[รายละเอียดการส่งงาน V&V](docs/vv/README.md) · [ผลทดสอบ AHA ระบบหลัก (2 ธ.ค. 2569)](docs/vv/production-verification-2026-12-02.md)
 
 ## Source Code
 
