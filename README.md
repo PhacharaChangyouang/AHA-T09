@@ -1,36 +1,60 @@
 # AHA-T09 — Academic Edition
 
-โครงงานทีม T09 | ENGSE601 Verification & Validation
+โครงงานทีม T09 สำหรับรายวิชา ENGSE601 Verification & Validation
 
-ระบบผู้ช่วยแจ้งเตือนการรับประทานยาและติดตามความร่วมมือในการใช้ยาสำหรับผู้สูงอายุโดยเชื่อมโยงกับผู้ดูแล (AHA)
+AHA เป็นเว็บแอปสำหรับให้ผู้สูงอายุจัดตารางยา รับการแจ้งเตือน และบันทึกการรับประทานยาที่ผู้ใช้ยืนยันเอง ผู้ดูแลที่ได้รับอนุญาตสามารถติดตามสถานะของผู้สูงอายุที่เชื่อมโยงได้ ฉบับนี้จัดไว้ตรวจงานรายวิชาและรันกับข้อมูลสมมติในเครื่อง
 
-## สถานะ
+## ทีมและหน้าที่
 
-Repository นี้เป็นฉบับสำหรับการศึกษา แยกจากระบบที่ให้บริการจริง รวม Source Code ฉบับสำหรับตรวจงานรายวิชาและเอกสารตามโครงสร้างที่กำหนด ไม่ใช่ Production release หรือการรับรองว่าทดสอบครบแล้ว
+| สมาชิก | หน้าที่ |
+| --- | --- |
+| [พชร จันทร์ยวง](https://github.com/PhacharaChangyouang) | หัวหน้าโครงงาน พัฒนาเว็บ บริการหลังบ้าน ฐานข้อมูล ระบบแจ้งเตือน และโครงสร้างพื้นฐาน |
+| [ชัยมนัส วัฒนปรีดา](https://github.com/Chaimanas) | วิเคราะห์ระบบ ออกแบบ UI/UX จัดทำเอกสาร และร่วมทดสอบระบบ |
 
-| งาน | ตำแหน่ง |
-|---|---|
-| D02 | [V&V Profile](docs/vv/00-vv-profile.md) |
-| D03 | [Case analysis](docs/vv/01-case-analysis.pdf) |
-| D04 | GitHub Issues / Labels |
-| D05 | [Proposal](docs/srs/proposal.pdf) |
-| SRS | [SRS-T09.pdf](docs/srs/SRS-T09.pdf) |
-| SDD | [SDD-T09.pdf](docs/design/SDD-T09.pdf) |
+[รายละเอียดทีมและแผนทวนสอบ](docs/vv/00-vv-profile.md)
 
-[รายละเอียดการส่งงาน V&V](docs/vv/README.md) · [ผลทดสอบ AHA ระบบหลัก (2 ธ.ค. 2569)](docs/vv/production-verification-2026-12-02.md)
+## เอกสารสำหรับตรวจงาน
 
-## Source Code
+| งาน | เอกสาร |
+| --- | --- |
+| D02–D03 | [V&V Profile](docs/vv/00-vv-profile.md) และ [Case Analysis](docs/vv/01-case-analysis.pdf) |
+| D04 | [GitHub Issues](https://github.com/PhacharaChangyouang/AHA-T09/issues) และ [Labels](https://github.com/PhacharaChangyouang/AHA-T09/labels) |
+| D05–D07 | [ข้อเสนอโครงงาน](docs/srs/proposal.pdf), [V&V Strategy](docs/vv/02-vv-strategy.md) และ [SRS](docs/srs/README.md) |
+| D08 | [SDD 1.0 และ OpenAPI](docs/design/README.md) · [ชุดเอกสารที่ tag sdd-v1.0](https://github.com/PhacharaChangyouang/AHA-T09/tree/sdd-v1.0/docs/design) |
+| CP1 | รอทบทวน SRS ไขว้ทีมในคาบ 8 ธ.ค. 2569 · [รายละเอียด CP1](docs/vv/README.md#cp1) |
 
-- `frontend/` — Web / PWA
-- `backend/` — Auth, Reminder, Notification
-- `mobile_app/` — Flutter
-- `tests/` — ชุดทดสอบ
-- `docker-compose.yml` — สภาพแวดล้อมแยกสำหรับการศึกษา
+- [ผลทดสอบของ AHA ระบบหลัก](docs/vv/evidence/README.md) ใช้อ้างอิงประกอบงาน V&V
+- [ผล GitHub Actions ของ AHA-T09](https://github.com/PhacharaChangyouang/AHA-T09/actions) แสดงสถานะตามการรันของ repo ฉบับรายวิชา
 
-## ขอบเขต
+## วิธีรันในเครื่อง
 
-Frontend, Mobile, Auth, Reminder, Notification, Rule-based Voice Assistant และชุดทดสอบตามขอบเขตโครงงาน โดยรักษา UI ที่ผู้ใช้เห็นไว้ ระบบผู้ดูแลภายในและธุรกิจ AI รุ่นใหม่ ข้อมูลจริง และการตั้งค่า Production ไม่อยู่ในฉบับเผยแพร่
+ต้องมี Docker พร้อม Compose, Python 3 และ Node.js 22.23.4 พร้อม npm เปิด Terminal ที่โฟลเดอร์หลักของ repo แล้วรัน
 
-ยังไม่เชื่อมต่อ Production และห้ามใช้ Production credentials หรือข้อมูลผู้ใช้จริงในการทดสอบ ให้ใช้ข้อมูลจำลองและสภาพแวดล้อมแยกเท่านั้น
+```sh
+python3 scripts/academic/generate_local_env.py
+docker compose up -d --build
+docker compose ps
+```
 
-Repository นี้เปิดเป็น Public สำหรับการตรวจงานรายวิชาแล้ว การเปิดเผยครั้งนี้จำกัดเฉพาะฉบับ Academic เท่านั้น ก่อนเผยแพร่ไฟล์หรือหลักฐานเพิ่มเติม ให้ตรวจข้อมูลส่วนบุคคล ภาพประกอบ Source Code และ Git history ห้ามนำข้อมูลผู้ใช้งานจริงหรือ Production credentials มาเผยแพร่ การตรวจสอบความปลอดภัยและผลการทดสอบยังไม่ถือว่าเสร็จสมบูรณ์
+สคริปต์สร้าง `.env` สำหรับเครื่องนี้ครั้งแรก หากมีไฟล์จากการตั้งค่าครั้งก่อนแล้ว ให้ใช้ไฟล์นั้นและเริ่มที่คำสั่ง Docker Compose ส่วนเว็บให้เปิดอีก Terminal จากโฟลเดอร์หลักแล้วรัน
+
+```sh
+cd frontend
+cp .env.example .env.local
+npm ci
+npm run dev
+```
+
+เปิดเว็บที่ **http://localhost:3000** และใช้ **http://localhost:8080** สำหรับ API ผ่าน Gateway ใช้บัญชีและข้อมูลสมมติเท่านั้น เมื่อเลิกใช้งานให้หยุดบริการด้วย `docker compose down` จากโฟลเดอร์หลัก
+
+## โครงสร้าง repo
+
+| โฟลเดอร์ | สิ่งที่อยู่ในโฟลเดอร์ |
+| --- | --- |
+| [frontend](frontend/README.md) | เว็บ Next.js/PWA และ BFF สำหรับเรียกบริการหลังบ้าน |
+| [backend](backend/README.md) | บริการบัญชีและครอบครัว รายการเตือนยา และการแจ้งเตือน |
+| [docs/srs](docs/srs/README.md), [docs/design](docs/design/README.md), [docs/vv](docs/vv/README.md) | เอกสารความต้องการ การออกแบบ และการทวนสอบ |
+| [tests](tests/README.md) และ [CI workflows](.github/workflows) | สคริปต์ตรวจและชุดทดสอบฉบับรายวิชา |
+| [mobile_app](mobile_app) | ซอร์ส Flutter สำหรับอ้างอิง การรันและการตรวจตามคู่มือนี้ครอบคลุม Web/PWA |
+
+การตรวจฉบับรายวิชาใช้สภาพแวดล้อมในเครื่องและข้อมูลสมมติ ส่วนระบบที่ให้บริการจริงอยู่คนละ repo
