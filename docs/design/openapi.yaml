@@ -1,0 +1,1515 @@
+openapi: 3.1.0
+info:
+  title: AHA-T09 Academic Edition API
+  version: 1.0.0
+  description: เอกสารประกอบ SDD 1.0 (D08) สำหรับเส้นทางหลักของ Auth, Family, Reminder, Caregiver และ Notification
+    ผ่าน Nginx Gateway ใน Docker Compose ของ AHA-T09 ส่วนติดต่อ Web/PWA ใช้ BFF และคุกกี้เซสชันของตัวเอง การทดสอบให้ใช้เฉพาะข้อมูลสมมติ
+x-source-commit: f5814b5808a5ac35752b57cc036b0848fab1029f
+servers:
+- url: http://localhost:8080
+  description: Nginx Gateway สำหรับฉบับการศึกษา
+tags:
+- name: Auth
+- name: Family
+- name: Reminder
+- name: Caregiver
+- name: Notification
+security:
+- bearerAuth: []
+paths:
+  /auth/login-password:
+    post:
+      tags:
+      - Auth
+      operationId: loginPassword
+      summary: เข้าสู่ระบบด้วยชื่อผู้ใช้หรืออีเมล
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginPassword'
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: เรียกใช้งานเกินอัตราที่กำหนด
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /auth/login:
+    post:
+      tags:
+      - Auth
+      operationId: loginPin
+      summary: เข้าสู่ระบบด้วยเบอร์โทรศัพท์และ PIN
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PhoneAndPin'
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: คำขอขัดกับสถานะปัจจุบัน
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: เรียกใช้งานเกินอัตราที่กำหนด
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /auth/google:
+    post:
+      tags:
+      - Auth
+      operationId: googleLoginDisabled
+      summary: เข้าสู่ระบบด้วย Google
+      description: ปลายทางนี้ตอบ 503 ใน AHA-T09
+      security: []
+      responses:
+        '503':
+          description: ฟังก์ชันถูกปิดในฉบับการศึกษา
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /auth/refresh:
+    post:
+      tags:
+      - Auth
+      operationId: refreshSession
+      summary: หมุนเวียนเซสชัน
+      description: รับ refreshToken ใน JSON หรือคุกกี้ refreshToken ของบริการ Auth
+      security: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Refresh'
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /auth/logout:
+    post:
+      tags:
+      - Auth
+      operationId: logout
+      summary: ออกจากระบบ
+      description: ยกเลิกเซสชันโดยใช้ token ตามที่มีและสั่งล้างคุกกี้ของบริการ Auth
+      security: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Logout'
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /auth/me:
+    get:
+      tags:
+      - Auth
+      operationId: getProfile
+      summary: ดูข้อมูลบัญชีปัจจุบัน
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - user
+                properties:
+                  success:
+                    const: true
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                      name:
+                        type: string
+                      role:
+                        type: string
+                        enum:
+                        - elderly
+                        - caregiver
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /family/connections:
+    get:
+      tags:
+      - Family
+      operationId: listFamilyConnections
+      summary: ดูรายการเชื่อมโยงครอบครัว
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Connection'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+    post:
+      tags:
+      - Family
+      operationId: requestFamilyConnection
+      summary: ขอเชื่อมโยงผู้สูงอายุและผู้ดูแล
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - phone
+              properties:
+                phone:
+                  type: string
+      responses:
+        '201':
+          description: สร้างหรือบันทึกข้อมูลสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Connection'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: คำขอขัดกับสถานะปัจจุบัน
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /family/connections/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: รหัสรายการที่ขอดำเนินการ
+    patch:
+      tags:
+      - Family
+      operationId: resolveFamilyConnection
+      summary: ตอบรับหรือปฏิเสธคำขอเชื่อมโยง
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - status
+              properties:
+                status:
+                  type: string
+                  enum:
+                  - accepted
+                  - rejected
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Connection'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+    delete:
+      tags:
+      - Family
+      operationId: deleteFamilyConnection
+      summary: ยกเลิกการเชื่อมโยง
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Connection'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/reminders:
+    get:
+      tags:
+      - Reminder
+      operationId: listReminders
+      summary: ดูรายการเตือนยาของบัญชีปัจจุบัน
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Reminder'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+    post:
+      tags:
+      - Reminder
+      operationId: createReminder
+      summary: สร้างรายการเตือนยา
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+              - $ref: '#/components/schemas/ReminderInput'
+              - required:
+                - medicine_name
+                - reminder_time
+      responses:
+        '201':
+          description: สร้างหรือบันทึกข้อมูลสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Reminder'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/reminders/today:
+    get:
+      tags:
+      - Reminder
+      operationId: listTodayReminders
+      summary: ดูรายการเตือนยาวันนี้ตามเวลาไทย
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Reminder'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/reminders/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: รหัสรายการที่ขอดำเนินการ
+    get:
+      tags:
+      - Reminder
+      operationId: getReminder
+      summary: ดูรายละเอียดรายการเตือนยา
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Reminder'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+    put:
+      tags:
+      - Reminder
+      operationId: updateReminder
+      summary: แก้ไขรายการเตือนยา
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReminderInput'
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Reminder'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+    delete:
+      tags:
+      - Reminder
+      operationId: deleteReminder
+      summary: ลบรายการเตือนยา
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/reminders/{id}/status:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: รหัสรายการที่ขอดำเนินการ
+    patch:
+      tags:
+      - Reminder
+      operationId: setReminderStatus
+      summary: เปลี่ยนสถานะการเปิดใช้งาน
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - is_active
+              properties:
+                is_active:
+                  type: boolean
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Reminder'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/reminders/{id}/taken:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: รหัสรายการที่ขอดำเนินการ
+    post:
+      tags:
+      - Reminder
+      operationId: markReminderTaken
+      summary: บันทึกการรับประทานยาตามรอบ
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/reminders/{id}/snooze:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: รหัสรายการที่ขอดำเนินการ
+    post:
+      tags:
+      - Reminder
+      operationId: snoozeReminder
+      summary: เลื่อนเวลาแจ้งเตือน
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                minutes:
+                  type: integer
+                  minimum: 1
+                  maximum: 120
+                  default: 10
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Reminder'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/caregiver/summary:
+    get:
+      tags:
+      - Caregiver
+      operationId: getCaregiverSummary
+      summary: ดูภาพรวมของผู้สูงอายุที่เชื่อมโยง
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - elderly
+                    - today
+                    - history
+                    properties:
+                      elderly:
+                        type: array
+                        items:
+                          type: object
+                      today:
+                        type: array
+                        items:
+                          type: object
+                      history:
+                        type: array
+                        items:
+                          type: object
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: บัญชีไม่มีสิทธิ์ดำเนินการ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/caregiver/reminders:
+    post:
+      tags:
+      - Caregiver
+      operationId: createLinkedReminder
+      summary: สร้างรายการเตือนยาให้ผู้สูงอายุที่เชื่อมโยง
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+              - allOf:
+                - $ref: '#/components/schemas/ReminderInput'
+                - required:
+                  - medicine_name
+                  - reminder_time
+              - type: object
+                required:
+                - elderly_user_id
+                properties:
+                  elderly_user_id:
+                    type: string
+                    format: uuid
+      responses:
+        '201':
+          description: สร้างหรือบันทึกข้อมูลสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Reminder'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: บัญชีไม่มีสิทธิ์ดำเนินการ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/caregiver/reminders/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: รหัสรายการที่ขอดำเนินการ
+    put:
+      tags:
+      - Caregiver
+      operationId: updateLinkedReminder
+      summary: แก้รายการเตือนยาของผู้สูงอายุที่เชื่อมโยง
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReminderInput'
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Reminder'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: บัญชีไม่มีสิทธิ์ดำเนินการ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+    delete:
+      tags:
+      - Caregiver
+      operationId: deleteLinkedReminder
+      summary: ลบรายการเตือนยาของผู้สูงอายุที่เชื่อมโยง
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: บัญชีไม่มีสิทธิ์ดำเนินการ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/notifications:
+    get:
+      tags:
+      - Notification
+      operationId: listNotifications
+      summary: ดูรายการแจ้งเตือนของบัญชีปัจจุบัน
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Notification'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/notifications/unread:
+    get:
+      tags:
+      - Notification
+      operationId: listUnreadNotifications
+      summary: ดูรายการแจ้งเตือนที่ยังไม่อ่าน
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Notification'
+                  count:
+                    type: integer
+                    minimum: 0
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/notifications/{id}/read:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: รหัสรายการที่ขอดำเนินการ
+    patch:
+      tags:
+      - Notification
+      operationId: readNotification
+      summary: ทำเครื่องหมายว่าอ่านการแจ้งเตือนแล้ว
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Notification'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/notifications/emergency:
+    post:
+      tags:
+      - Notification
+      operationId: sendEmergencyNotice
+      summary: บันทึกรายการแจ้งเตือน SOS
+      description: ต้องมีผู้รับที่เชื่อมโยงและยืนยันแล้ว การบันทึกได้ยังไม่ยืนยันว่าผู้ดูแลเห็นแจ้งเตือน ฉบับนี้ไม่รับพิกัด
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  minLength: 1
+                  maxLength: 500
+              additionalProperties: false
+      responses:
+        '201':
+          description: สร้างหรือบันทึกข้อมูลสำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmergencyResult'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: ไม่พบข้อมูลที่เข้าถึงได้
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: เรียกใช้งานเกินอัตราที่กำหนด
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: บริการขัดข้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: บริการที่เชื่อมต่อขัดข้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/push/status:
+    get:
+      tags:
+      - Notification
+      operationId: getPushStatus
+      summary: ตรวจความพร้อม Web Push
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    const: true
+                  configured:
+                    const: false
+                  publicKey:
+                    type: 'null'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+  /api/push/subscribe:
+    post:
+      tags:
+      - Notification
+      operationId: pushSubscribeDisabled
+      summary: ลงทะเบียน Web Push
+      description: AHA-T09 ปิด Web Push จริง ปลายทางตอบ 503 สำหรับบัญชีที่ยืนยันตัวตนแล้ว
+      responses:
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: ฟังก์ชันถูกปิดในฉบับการศึกษา
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+    delete:
+      tags:
+      - Notification
+      operationId: unsubscribePush
+      summary: ยกเลิก Web Push subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - endpoint
+              properties:
+                endpoint:
+                  type: string
+                  format: uri
+      responses:
+        '200':
+          description: ดำเนินการสำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+        '400':
+          description: ข้อมูลคำขอไม่ถูกต้อง
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: ยืนยันตัวตนไม่สำเร็จหรือเซสชันหมดอายุ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: ข้อผิดพลาดอื่นจาก Gateway หรือบริการ
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      required:
+      - success
+      - message
+      properties:
+        success:
+          const: false
+        message:
+          type: string
+        code:
+          type: string
+    Success:
+      type: object
+      required:
+      - success
+      properties:
+        success:
+          const: true
+        message:
+          type: string
+    Session:
+      type: object
+      required:
+      - success
+      - user
+      - accessToken
+      - refreshToken
+      properties:
+        success:
+          const: true
+        user:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            name:
+              type: string
+            role:
+              type: string
+              enum:
+              - elderly
+              - caregiver
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+    PhoneAndPin:
+      type: object
+      required:
+      - phone
+      - pin
+      properties:
+        phone:
+          type: string
+          pattern: ^0[0-9]{9}$
+        pin:
+          type: string
+          pattern: ^[0-9]{4}$
+    LoginPassword:
+      type: object
+      required:
+      - identifier
+      - password
+      properties:
+        identifier:
+          type: string
+          minLength: 1
+        password:
+          type: string
+          minLength: 1
+          format: password
+    Refresh:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+    Logout:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+        accessToken:
+          type: string
+    Connection:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        requester_id:
+          type: string
+          format: uuid
+        requested_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+    ReminderInput:
+      type: object
+      properties:
+        medicine_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        dosage:
+          type:
+          - string
+          - 'null'
+          maxLength: 100
+        reminder_time:
+          type: string
+          pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+        frequency:
+          type: string
+          enum:
+          - daily
+          - weekly
+        days_of_week:
+          type: array
+          items:
+            type: string
+            enum:
+            - monday
+            - tuesday
+            - wednesday
+            - thursday
+            - friday
+            - saturday
+            - sunday
+          minItems: 1
+          maxItems: 7
+        start_date:
+          type:
+          - string
+          - 'null'
+          format: date
+        end_date:
+          type:
+          - string
+          - 'null'
+          format: date
+        is_active:
+          type: boolean
+    Reminder:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        medicine_name:
+          type: string
+        dosage:
+          type:
+          - string
+          - 'null'
+        reminder_time:
+          type: string
+        frequency:
+          type: string
+        is_active:
+          type: boolean
+        taken:
+          type: boolean
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+        title:
+          type: string
+        message:
+          type: string
+        is_read:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+    EmergencyResult:
+      type: object
+      required:
+      - success
+      - notified
+      - recipients
+      - deviceReceiptConfirmed
+      - data
+      properties:
+        success:
+          const: true
+        notified:
+          type: integer
+          minimum: 0
+        recipients:
+          type: integer
+          minimum: 0
+        pushProviderAccepted:
+          type: integer
+          minimum: 0
+        deviceReceiptConfirmed:
+          const: false
+        message:
+          type: string
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
