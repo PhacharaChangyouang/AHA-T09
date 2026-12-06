@@ -18,13 +18,13 @@
 | พชร จันทร์ยวง | [@PhacharaChangyouang](https://github.com/PhacharaChangyouang) | หัวหน้าโครงงาน / ผู้พัฒนาระบบ | Frontend, Backend, PostgreSQL, ระบบแจ้งเตือนและโครงสร้างพื้นฐาน | Unit และ Integration Test; ร่วม System Test และ UAT |
 | ชัยมนัส วัฒนปรีดา | [@Chaimanas](https://github.com/Chaimanas) | วิเคราะห์ระบบ / UI/UX / เอกสาร | วิเคราะห์ความต้องการ ออกแบบ UI/UX และจัดทำเอกสาร | ร่วม System Test และ UAT |
 
-- **อาจารย์ที่ปรึกษาโครงงาน:** รอยืนยันชื่อเพื่อระบุใน README
+- **อาจารย์ที่ปรึกษาโครงงาน:** อาจาร์ย นริศ กำแพงแก้ว
 
 อ้างอิง [V&V Profile](docs/vv/00-vv-profile.md) และ [V&V Strategy](docs/vv/02-vv-strategy.md) โดยใช้ชื่อสมาชิกเดียวกันในจุดตรวจต่าง ๆ และไม่เผยแพร่ข้อมูลส่วนบุคคลที่ไม่จำเป็น
 
 ## 3. เทคโนโลยีและการรันระบบ
 
-- **ภาษา เฟรมเวิร์ก และฐานข้อมูล:** JavaScript/TypeScript, Next.js 15.5.29, React, Node.js 22.23.4, Express, PostgreSQL 18, Nginx Gateway และ Docker Compose; มีซอร์ส Flutter สำหรับอ้างอิง
+- **ภาษา เฟรมเวิร์ก และฐานข้อมูล:** JavaScript/TypeScript, Next.js 15.5.29, React, Node.js 22.23.4, Express, PostgreSQL 18(กำลังเตรยมอัพเดทไป18.7), Nginx Gateway และ Docker Compose; มีซอร์ส Flutter สำหรับอ้างอิง(โปรเจ็คในรายวิชาของอาจาร์ยนุรักษ์)
 - **บริการภายนอก:** ระบบหลักมีการเชื่อม Google OAuth และบริการอีเมล; Academic Edition ใช้ข้อมูลสมมติและการตั้งค่าท้องถิ่น ไม่ต้องใช้บัญชีหรือค่าลับ Production
 - **สิ่งที่ต้องติดตั้งก่อน:** Docker พร้อม Compose, Python 3, Node.js 22.23.4 และ npm
 
