@@ -60,7 +60,7 @@ npm run dev
 (cd backend/notification-service && npm ci && npm test)
 ```
 
-คำสั่งอ้างอิง scripts ที่มีจริงใน package.json; ผลทดสอบยังไม่รับรองว่าผ่านทั้งหมด ดู [คู่มือชุดทดสอบ](tests/README.md) สำหรับ Integration/Security Test และสภาพแวดล้อมที่จำเป็น
+คำสั่งอ้างอิง scripts ใน package.json ดู [ผลการรัน GitHub Actions](https://github.com/PhacharaChangyouang/AHA-T09/actions) สำหรับสถานะผ่าน/ไม่ผ่านของแต่ละชุด และ [คู่มือชุดทดสอบ](tests/README.md) สำหรับ Integration/Security Test และสภาพแวดล้อมที่จำเป็น
 
 ### โครงสร้าง repo
 
@@ -84,7 +84,7 @@ npm run dev
 | V&V Profile (D02) | [00-vv-profile.md](docs/vv/00-vv-profile.md) | อัปเดต 6 ธ.ค. 2569 |
 | Case Analysis (D03) | [01-case-analysis.pdf](docs/vv/01-case-analysis.pdf) | มีแล้ว |
 | V&V Strategy (D06) | [02-vv-strategy.md](docs/vv/02-vv-strategy.md) | 1.0 |
-| CP1 | [docs/vv/cp1/](docs/vv/cp1/) | เตรียมโครงสร้าง รอตรวจไขว้ 8 ธ.ค. 2569; ส่ง 13 ธ.ค. 2569 เวลา 23:59 น. |
+| CP1 | [docs/vv/cp1/](docs/vv/cp1/) | มีโฟลเดอร์และรายการงาน CP1 แล้ว; กำหนดทบทวน SRS ไขว้ทีม 8 ธ.ค. 2569 และส่งผล 13 ธ.ค. 2569 เวลา 23:59 น. |
 | CP2–CP5 | [docs/vv/](docs/vv/) | ยังไม่ได้จัดทำผลจุดตรวจ |
 | หลักฐานผลทดสอบระบบหลัก | [docs/vv/evidence/](docs/vv/evidence/) | สรุปอ้างอิง 2 ธ.ค. 2569; แยกจากผล Academic Edition |
 
