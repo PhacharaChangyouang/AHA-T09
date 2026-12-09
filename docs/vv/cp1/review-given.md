@@ -7,7 +7,7 @@
 - เอกสารที่ตรวจ (ไฟล์ ฉบับ และ tag หรือ commit): [docs/srs/SRS-T10.pdf](https://github.com/O0MlM/Coffee-Bean-Quality-Detection/blob/5a9aa3ee5adeecbc52ff56aff93dadd674cd4a5d/docs/srs/SRS-T10.pdf) ฉบับ 1.1 วันที่ 5 ธันวาคม 2569 · commit `5a9aa3ee5adeecbc52ff56aff93dadd674cd4a5d`
 - ขอบเขตที่ตรวจ (หัวข้อและรหัสความต้องการ): หัวข้อ 3.2 F-01–F-05 (FR-01.01–FR-05.05 ตามรหัสที่มีอยู่), 3.3 Use Case, 3.4 BRL-01–BRL-03, 3.5 สถานะล็อต, 5.1 UI, 5.2 ส่วนต่อประสานฮาร์ดแวร์, 6 NFR-01–NFR-10, 7 RTM และภาคผนวก ค
 - วันที่ เวลาเตรียมตัวรวม และเวลาประชุมรวมผล: 8 ธันวาคม 2569 · เตรียมตัวรวม 50 คน-นาที (2 คน คนละ 25 นาที) · ประชุมรวมผล 35 นาที · ระยะเวลารวม 60 นาที
-- issue ที่ส่งผลให้ทีมเจ้าของ (ลิงก์): ยังไม่เปิดสำเร็จ (403) · [Issues ของ T10](https://github.com/O0MlM/Coffee-Bean-Quality-Detection/issues)
+- issue ที่ส่งผลให้ทีมเจ้าของ (ลิงก์): [T10 Issue #1](https://github.com/O0MlM/Coffee-Bean-Quality-Detection/issues/1) · ส่งผลตรวจแล้ว 9 ธันวาคม 2569 · รอทีม T10 พิจารณา
 
 ## 2. ผู้ร่วมตรวจและบทบาท
 

@@ -9,7 +9,7 @@
 | SRS ฉบับแก้ | `docs/srs/SRS-T09.docx` และ `.pdf` ฉบับ 1.1 · tag `srs-v1.1` (รอดำเนินการ ปัจจุบันยังคงฉบับ 1.0) |
 
 - issue ที่ทีมผู้ตรวจเปิดให้ (ลิงก์): รอรับผลตรวจจาก T08
-- issue ที่ทีมเราเปิดให้ทีมที่เราตรวจ (ลิงก์): ยังไม่เปิดสำเร็จ (GitHub ปฏิเสธสิทธิ์การเชื่อมต่อ 403) · [Issues ของ T10](https://github.com/O0MlM/Coffee-Bean-Quality-Detection/issues)
+- issue ที่ทีมเราเปิดให้ทีมที่เราตรวจ (ลิงก์): [T10 Issue #1](https://github.com/O0MlM/Coffee-Bean-Quality-Detection/issues/1) · ส่งผลตรวจแล้ว 9 ธันวาคม 2569 · รอทีม T10 พิจารณา
 
 ## 2. ผู้รับผิดชอบรายส่วน
 
