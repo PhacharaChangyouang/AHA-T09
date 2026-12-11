@@ -5,7 +5,7 @@
 - ทีมผู้ตรวจ: T08
 - รายงานวันที่ 11 ธันวาคม 2569: [Issue #5](https://github.com/PhacharaChangyouang/AHA-T09/issues/5)
 - SRS ที่ถูกตรวจ: หน้าปกระบุฉบับร่าง 0.1 วันที่ 26 พ.ย. 2569; baseline ของทีม T09 คือ [srs-v1.0](https://github.com/PhacharaChangyouang/AHA-T09/tree/srs-v1.0) (commit bef86e9e); commit 3960f6a8 ที่ผู้ตรวจระบุไม่พบ จึงขอสอบทานกับ T08 แล้ว
-- ฉบับแก้ 1.1 วันที่ 11 ธันวาคม 2569: [Word](https://github.com/PhacharaChangyouang/AHA-T09/blob/5128aebb54a0fc83bdbe5420b506ad03223384bf/docs/srs/SRS-T09.docx) · [PDF](https://github.com/PhacharaChangyouang/AHA-T09/blob/5128aebb54a0fc83bdbe5420b506ad03223384bf/docs/srs/SRS-T09.pdf) (commit 5128aebb; tag 1.1 ต้องสร้างหลังตรวจบันทึกฉบับส่ง)
+- ฉบับแก้ 1.1 วันที่ 11 ธันวาคม 2569: [Word](https://github.com/PhacharaChangyouang/AHA-T09/blob/5128aebb54a0fc83bdbe5420b506ad03223384bf/docs/srs/SRS-T09.docx) · [PDF](https://github.com/PhacharaChangyouang/AHA-T09/blob/5128aebb54a0fc83bdbe5420b506ad03223384bf/docs/srs/SRS-T09.pdf) (commit 5128aebb; เผยแพร่ Release [srs-v1.1](https://github.com/PhacharaChangyouang/AHA-T09/releases/tag/srs-v1.1) วันที่ 11 ธันวาคม 2569 ณ commit `4b7aac0`; อยู่ระหว่างตรวจยืนยันจาก T08)
 - ผลสรุปของ T08: ยอมรับเมื่อแก้แล้วตรวจยืนยัน
 
 ## 2. การจัดการข้อบกพร่องทีละข้อ
