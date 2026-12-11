@@ -6,7 +6,7 @@
 |---|---|
 | [review-given.md](review-given.md) | ผลตรวจ SRS ของ T10: major 5 ข้อ; ส่งผล 9 ธ.ค. 2569 |
 | [review-received.md](review-received.md) | ผลจาก T08 ครบ 35 ข้อและบันทึกการปรับเอกสารรายข้อ |
-| [SRS Word 1.1](../../srs/SRS-T09.docx) / [PDF 1.1](../../srs/SRS-T09.pdf) | อัปโหลด 11 ธ.ค. 2569 ณ commit `5128aebb` |
+| [SRS Word 1.1](../../srs/SRS-T09.docx) / [PDF 1.1](../../srs/SRS-T09.pdf) | อัปโหลด 11 ธ.ค. 2569 ณ commit `5128aebb`; เผยแพร่ [srs-v1.1](https://github.com/PhacharaChangyouang/AHA-T09/releases/tag/srs-v1.1) ณ commit `4b7aac0` |
 
 - [ผลตรวจจากทีม T08: Issue #5](https://github.com/PhacharaChangyouang/AHA-T09/issues/5)
 - [ผลตรวจที่ทีมเราส่งให้ T10: Issue #1](https://github.com/O0MlM/Coffee-Bean-Quality-Detection/issues/1)
@@ -26,7 +26,7 @@
 | แก้ SRS ส่วน FR | พชร จันทร์ยวง | ฉบับ 1.1 มีบันทึกการแก้แล้ว; ตรวจทานร่วมกัน |
 | แก้ SRS ส่วน NFR | ชัยมนัส วัฒนปรีดา | ฉบับ 1.1 มีบันทึกการแก้แล้ว; ตรวจทานร่วมกัน |
 | ตรวจทานหลังแก้ | พชร จันทร์ยวง และ ชัยมนัส วัฒนปรีดา | ต้องยืนยันประเด็นค้างและผลตรวจจาก T08 |
-| ออก SRS 1.1 และสร้าง tag | พชร จันทร์ยวง | Word/PDF อัปโหลดแล้ว; ยังไม่ได้สร้าง tag |
+| ออก SRS 1.1 และสร้าง tag | พชร จันทร์ยวง | Word/PDF อัปโหลดแล้ว; สร้าง tag [srs-v1.1](https://github.com/PhacharaChangyouang/AHA-T09/releases/tag/srs-v1.1) และเผยแพร่ Release แล้ว 11 ธ.ค. 2569 |
 
 ## 3. สรุปผล
 
